@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/config.py
+app/db.py
+app/main.py
+app/models.py
+app/permissions.py
+app/security.py
+app/services.py
+helpdesk_mvp.egg-info/PKG-INFO
+helpdesk_mvp.egg-info/SOURCES.txt
+helpdesk_mvp.egg-info/dependency_links.txt
+helpdesk_mvp.egg-info/requires.txt
+helpdesk_mvp.egg-info/top_level.txt

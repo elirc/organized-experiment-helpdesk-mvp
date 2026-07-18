@@ -1,0 +1,64 @@
+Metadata-Version: 2.4
+Name: helpdesk-mvp
+Version: 0.1.0
+Summary: Multi-team help desk MVP built with FastAPI and SQLite
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.116.1
+Requires-Dist: uvicorn>=0.35.0
+Requires-Dist: sqlalchemy>=2.0.43
+Requires-Dist: jinja2>=3.1.6
+Requires-Dist: python-multipart>=0.0.20
+Requires-Dist: httpx>=0.28.1
+Requires-Dist: tzdata>=2025.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.4.1; extra == "dev"
+
+# Help Desk MVP
+
+A pragmatic MVP for a multi-team support desk. It includes:
+
+- role-based auth for staff, customers, and integration bots
+- ticket queues with assignment, followers, tags, and status changes
+- public replies and staff-only internal notes
+- SLA timers with business-hours awareness
+- basic automation rules and canned replies
+- customer portal, staff workspace, and admin settings pages
+- idempotent inbound email/webhook ingestion
+- baseline reports and audit logging
+
+## Quick start
+
+1. Create a virtual environment and install dependencies:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -e .[dev]
+   ```
+
+2. Run the app:
+
+   ```powershell
+   uvicorn app.main:app --reload
+   ```
+
+3. Open `http://127.0.0.1:8000`.
+
+## Demo accounts
+
+The app seeds a few users on first start:
+
+- `admin@example.com` / `changeme123`
+- `manager@example.com` / `changeme123`
+- `agent@example.com` / `changeme123`
+- `lightagent@example.com` / `changeme123`
+- `customer@example.com` / `changeme123`
+- `integration@example.com` / `changeme123`
+
+## Test
+
+```powershell
+pytest
+```
+
