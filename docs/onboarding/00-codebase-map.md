@@ -1,5 +1,7 @@
 # Codebase Map
 
+> Snapshot note: this repo is an organized snapshot of the original MVP behind `elirc/e15`. That repo's `docs/onboarding` is this same text, marked there as "historical original-code notes". It later rewrote the app (contracts, receipts, migrations, attachments and more) and refined only its `astraupskill/` and `dfableandopus/` folders, neither of which exists here, so nothing was ported. These pages were re-checked against this code: every backticked identifier exists in `app/` or `tests/`, and `pytest` passes (6 tests). Verified findings were added to `files/app/services.py.md` (list-vs-detail visibility mismatch, report filters).
+
 ## What kind of application this is
 
 This repo is a small full-stack help desk application built as a FastAPI server with server-rendered HTML pages, a vanilla JavaScript frontend, SQLite persistence, and some lightweight background-style logic embedded in request-time service functions.

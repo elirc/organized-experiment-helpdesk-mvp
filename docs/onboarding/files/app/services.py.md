@@ -67,6 +67,15 @@ The most important flows are:
 
 `staff_ticket_query(...)` and `ticket_is_visible_to_user(...)` encode who can see what. This is not a UI concern. It is domain/security logic expressed close to the data layer.
 
+They are two hand-written copies of one rule, and in this snapshot **they disagree** (verified by reading `app/services.py:81-122`):
+
+| Staff user (not admin or manager) | List: `staff_ticket_query` (`GET /tickets`) | Detail: `ticket_is_visible_to_user` (`GET /tickets/{id}`) |
+| --- | --- | --- |
+| Has one or more teams | assignee **or** team in my teams **or** follower (`101-107`) | the same, **plus** any ticket with `team_id` NULL (`121`) |
+| Has no teams | assignee **or** `team_id` NULL (`99-100`) | the same, **plus** followed tickets (`118`) |
+
+So an agent on a team can open a team-less ticket by id but never sees it in the queue, and a team-less agent never sees tickets they follow in the queue. A change to either function must change the other one too. The 6 tests in `tests/test_mvp.py` (all passing) do not compare the two. Two smaller notes: the list is capped at `limit(100)` with no pagination (`app/main.py:213`), and the parent repo (`elirc/e15`) later added a parity test for exactly this pair.
+
 ## 2. SLA math
 
 The SLA section computes business-hour-aware deadlines and handles pause/resume behavior when ticket status changes.
@@ -203,6 +212,7 @@ Before editing:
 Before editing:
 - Inspect `report_summary(...)` and `report_csv(...)`
 - Decide whether the data can be derived from current fields or whether schema changes are needed
+- Check the filters already there. They are not consistent. `open_backlog`, `closed_tickets` and `overdue_tickets` exclude soft-deleted tickets (`app/services.py:753-774`). `ticket_volume_by_channel` (`761-763`) and both averages (`775-780`) do not, so deleting a ticket changes the backlog but not the volume or the response-time averages. `agent_activity` groups by `User.full_name` (`785`), so two agents with the same name are merged into one row.
 
 ## Change customer/staff visibility logic
 
